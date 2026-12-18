@@ -11,8 +11,8 @@
     <meta name="mobile-web-app-capable" content="yes" />
     <meta name="apple-mobile-web-app-title" content="Walk the Flock" />
     <title>Walk the Flock</title>
-    <script type="module" crossorigin src="./assets/index-wKzwHJ_z.js"></script>
-    <link rel="stylesheet" crossorigin href="./assets/index-Cm_2Fpjk.css">
+    <script type="module" crossorigin src="./assets/index-CMI-WaX6.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-DUJGRZoj.css">
   </head>
   <body>
     <div class="app">
@@ -56,17 +56,16 @@
 
             <p class="wish" data-wish hidden></p>
             <p class="teaser" data-teaser hidden></p>
-            <button type="button" class="primary" data-add-steps>Add today’s steps</button>
-
             <div class="care" data-care hidden>
-              <div id="feed-picker" class="feed-picker" data-feed-picker hidden></div>
-              <button type="button" data-action="feed" aria-expanded="false" aria-controls="feed-picker"><span data-icon="ui-feed"></span><span data-label>Feed</span></button>
-              <button type="button" data-action="play"><span data-icon="ui-play"></span><span data-label>Play</span></button>
-              <button type="button" data-action="bedtime"><span data-icon="ui-moon"></span><span data-label>Bedtime</span></button>
-              <button type="button" data-action="talk"><span data-icon="ui-talk"></span><span data-label>Talk</span></button>
-              <button type="button" data-action="trick" hidden><span data-icon="ui-trick"></span><span data-label>Trick</span></button>
-              <button type="button" data-action="music" aria-pressed="false"><span data-icon="ui-music"></span><span data-label>Music on</span></button>
+              <div class="shelf food-shelf" data-food-shelf role="group" aria-label="Food. Tap to feed, or carry to your bird."></div>
+              <div class="shelf" role="group" aria-label="Things. Tap to use, or carry to your bird.">
+                <button type="button" data-action="play"><span data-icon="ui-play"></span><span class="tile-label" data-label>Ball</span></button>
+                <button type="button" data-action="music" aria-pressed="false"><span data-icon="ui-music"></span><span class="tile-label" data-label>Headphones</span></button>
+                <button type="button" data-action="trick"><span data-icon="ui-whistle"></span><span class="tile-label" data-label>Whistle</span></button>
+                <button type="button" data-action="bedtime"><span data-icon="ui-blanket"></span><span class="tile-label" data-label>Blanket</span></button>
+              </div>
             </div>
+            <button type="button" class="primary" data-add-steps>Add today’s steps</button>
           </section>
         </div>
 
@@ -218,7 +217,8 @@
           <section class="card" data-shop-card hidden aria-labelledby="shop-heading">
             <h2 id="shop-heading">Shop</h2>
             <p class="help">Coins come from walking: 1 for every 100 steps, up to 120 a day.</p>
-            <ul class="shop" data-shop></ul>
+            <div class="book-tabs shop-tabs" role="tablist" aria-label="What to look at" data-shop-tabs></div>
+            <ul class="shop" role="tabpanel" data-shop></ul>
             <p class="message toast" data-shop-message role="status"></p>
           </section>
         </div>
@@ -243,6 +243,8 @@
       </nav>
 
       <dialog class="bird-info" data-bird-info aria-labelledby="bird-info-heading"></dialog>
+
+      <dialog class="bird-info" data-vinny aria-labelledby="vinny-heading"></dialog>
 
       <dialog class="debug" data-debug aria-labelledby="debug-heading"></dialog>
     </div>
