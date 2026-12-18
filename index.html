@@ -11,8 +11,8 @@
     <meta name="mobile-web-app-capable" content="yes" />
     <meta name="apple-mobile-web-app-title" content="Walk the Flock" />
     <title>Walk the Flock</title>
-    <script type="module" crossorigin src="./assets/index-Byb6nU4m.js"></script>
-    <link rel="stylesheet" crossorigin href="./assets/index-DUJGRZoj.css">
+    <script type="module" crossorigin src="./assets/index-Crzw_PNM.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-BCqn3Wrp.css">
   </head>
   <body>
     <div class="app">
@@ -70,13 +70,21 @@
         </div>
 
         <div class="screen" data-screen="steps" hidden>
-          <section class="streak" aria-label="Your streak">
+          <section class="streak" aria-label="Your walking days">
             <div>
               <p class="streak-number"><strong data-streak-total></strong> <span data-streak-label></span></p>
               <ul class="streak-badges" data-streak-badges></ul>
             </div>
             <div class="streak-picture" data-streak-picture aria-hidden="true"></div>
             <p class="streak-line" data-streak-line></p>
+            <div class="month-share" data-month-share hidden>
+              <p data-month-share-name></p>
+              <div class="share-bar" aria-hidden="true"><span data-month-share-bar></span></div>
+              <ul>
+                <li><span class="key-walk" aria-hidden="true"></span><strong data-month-share-walk></strong> walking days</li>
+                <li><span class="key-rest" aria-hidden="true"></span><strong data-month-share-rest></strong> rest days</li>
+              </ul>
+            </div>
           </section>
 
           <section class="card" aria-labelledby="steps-heading">
@@ -131,7 +139,7 @@
           </section>
 
           <section class="card" aria-labelledby="calendar-heading">
-            <h2 id="calendar-heading">Streak calendar</h2>
+            <h2 id="calendar-heading">Walking calendar</h2>
             <div class="month-switch">
               <button type="button" class="quiet" data-month-earlier aria-label="Earlier month">‹</button>
               <p data-month-name aria-live="polite"></p>
@@ -141,7 +149,7 @@
               <span>Mo</span><span>Tu</span><span>We</span><span>Th</span><span>Fr</span><span>Sa</span><span>Su</span>
             </div>
             <ol class="calendar" data-calendar></ol>
-            <p class="calendar-key" aria-hidden="true"><span class="key-walk"></span> Walk day <span class="key-rest"></span> Rest day</p>
+            <p class="calendar-key" aria-hidden="true"><span class="key-walk"></span> Walking day <span class="key-rest"></span> Rest day</p>
           </section>
         </div>
 
