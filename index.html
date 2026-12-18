@@ -1,0 +1,228 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="theme-color" content="#fffaf2" />
+    <meta name="description" content="A little bird that hatches, grows and dances when you walk." />
+    <link rel="icon" type="image/svg+xml" href="./icon.svg" />
+    <link rel="manifest" href="./manifest.webmanifest" />
+    <link rel="apple-touch-icon" href="./apple-touch-icon.png" />
+    <meta name="mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-title" content="Walk the Flock" />
+    <title>Walk the Flock</title>
+    <script type="module" crossorigin src="./assets/index-D1D82alD.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-D6m5Qvtt.css">
+  </head>
+  <body>
+    <div class="app">
+      <h1 class="sr-only" data-app-name>Walk the Flock</h1>
+      <header class="topbar" aria-label="At a glance">
+        <button type="button" class="stat" data-go="steps" data-stat="steps"><span data-icon="ui-steps"></span><span data-value></span></button>
+        <button type="button" class="stat" data-go="steps" data-stat="streak"><span data-icon="ui-streak"></span><span data-value></span></button>
+        <button type="button" class="stat" data-go="bird" data-stat="mood"><span data-icon="ui-mood-okay"></span><span data-value></span></button>
+        <button type="button" class="stat" data-go="shop" data-stat="coins"><span data-icon="ui-coin"></span><span data-value></span></button>
+        <button type="button" class="stat" data-debug-open aria-label="Debug menu" hidden><span data-icon="ui-debug"></span></button>
+      </header>
+
+      <main class="screens">
+        <div class="screen home" data-screen="home">
+          <section class="room" aria-label="Your bird" data-stage>
+            <div class="bubble-space">
+              <p class="speech" data-speech role="status" aria-live="polite"></p>
+            </div>
+            <button type="button" class="egg-button" data-egg aria-label="Tap the egg to hear a chirp">
+              <canvas data-egg-canvas width="256" height="256" role="img" aria-label="Your egg"></canvas>
+            </button>
+            <div class="confetti" data-confetti aria-hidden="true"></div>
+          </section>
+
+          <section class="dock" aria-label="Today and care">
+            <button type="button" class="name-tag" data-name-button></button>
+            <form class="name-form" data-name-form hidden>
+              <label for="name-input" data-name-label>Egg’s name</label>
+              <div class="row">
+                <input id="name-input" data-name-input autocomplete="off" enterkeyhint="done" />
+                <button type="submit">Save</button>
+                <button type="button" class="quiet" data-name-cancel>Cancel</button>
+              </div>
+            </form>
+            <p class="stage-name" data-stage-name></p>
+            <div class="progress" data-egg-progress>
+              <div class="bar" aria-hidden="true"><span data-progress-fill></span></div>
+              <p class="progress-text" data-progress-text></p>
+            </div>
+
+            <p class="wish" data-wish hidden></p>
+            <p class="teaser" data-teaser hidden></p>
+            <button type="button" class="primary" data-add-steps>Add today’s steps</button>
+
+            <div class="care" data-care hidden>
+              <div id="feed-picker" class="feed-picker" data-feed-picker hidden></div>
+              <button type="button" data-action="feed" aria-expanded="false" aria-controls="feed-picker"><span data-icon="ui-feed"></span><span data-label>Feed</span></button>
+              <button type="button" data-action="play"><span data-icon="ui-play"></span><span data-label>Play</span></button>
+              <button type="button" data-action="clean"><span data-icon="ui-clean"></span><span data-label>Clean</span></button>
+              <button type="button" data-action="bedtime"><span data-icon="ui-moon"></span><span data-label>Bedtime</span></button>
+              <button type="button" data-action="talk"><span data-icon="ui-talk"></span><span data-label>Talk</span></button>
+              <button type="button" data-action="trick" hidden><span data-icon="ui-trick"></span><span data-label>Trick</span></button>
+              <button type="button" data-action="music" aria-pressed="false"><span data-icon="ui-music"></span><span data-label>Music on</span></button>
+            </div>
+          </section>
+        </div>
+
+        <div class="screen" data-screen="steps" hidden>
+          <section class="streak" aria-label="Your streak">
+            <div>
+              <p class="streak-number"><strong data-streak-total></strong> <span data-streak-label></span></p>
+              <ul class="streak-badges" data-streak-badges></ul>
+            </div>
+            <div class="streak-picture" data-streak-picture aria-hidden="true"></div>
+            <p class="streak-line" data-streak-line></p>
+          </section>
+
+          <section class="card" aria-labelledby="steps-heading">
+            <h2 id="steps-heading" class="fold-heading">
+              <button type="button" data-steps-fold aria-expanded="true" aria-controls="steps-body">
+                <span>Your steps</span>
+                <span class="fold-summary" data-steps-summary></span>
+                <span class="fold-arrow" aria-hidden="true"></span>
+              </button>
+            </h2>
+            <div id="steps-body" data-steps-body>
+              <div class="day-switch" role="group" aria-label="Which day">
+                <button type="button" data-day="today" aria-pressed="true">Today</button>
+                <button type="button" data-day="yesterday" aria-pressed="false">Yesterday</button>
+              </div>
+              <form class="steps-form" data-steps-form novalidate>
+                <label for="steps-input" data-steps-label>Steps so far today</label>
+                <div class="row">
+                  <input
+                    id="steps-input"
+                    data-steps-input
+                    type="text"
+                    inputmode="numeric"
+                    autocomplete="off"
+                    enterkeyhint="done"
+                    placeholder="e.g. 6500"
+                    aria-describedby="steps-help steps-message"
+                  />
+                  <button type="submit">Save</button>
+                </div>
+                <p id="steps-help" class="help">Type the total so far. It replaces the last number.</p>
+                <p id="steps-message" class="message" data-steps-message role="alert"></p>
+              </form>
+            </div>
+          </section>
+
+          <section class="card" aria-labelledby="level-heading">
+            <h2 id="level-heading" data-level-heading>Today’s level</h2>
+            <div class="trail-window" data-trail-window role="group" aria-labelledby="level-heading" tabindex="0">
+              <div class="trail">
+                <div class="trail-land">
+                  <div data-trail-land aria-hidden="true"></div>
+                  <span class="trail-flag" data-icon="ui-flag"></span>
+                  <div class="trail-shoe" data-trail-shoe>
+                    <span class="trail-steps" data-trail-steps></span>
+                    <span data-icon="ui-steps"></span>
+                  </div>
+                </div>
+                <ol class="levels" data-levels></ol>
+              </div>
+            </div>
+          </section>
+
+          <section class="card" aria-labelledby="calendar-heading">
+            <h2 id="calendar-heading">Streak calendar</h2>
+            <div class="month-switch">
+              <button type="button" class="quiet" data-month-earlier aria-label="Earlier month">‹</button>
+              <p data-month-name aria-live="polite"></p>
+              <button type="button" class="quiet" data-month-later aria-label="Later month">›</button>
+            </div>
+            <div class="weekdays" aria-hidden="true">
+              <span>Mo</span><span>Tu</span><span>We</span><span>Th</span><span>Fr</span><span>Sa</span><span>Su</span>
+            </div>
+            <ol class="calendar" data-calendar></ol>
+            <p class="calendar-key" aria-hidden="true"><span class="key-walk"></span> Walk day <span class="key-rest"></span> Rest day</p>
+          </section>
+        </div>
+
+        <div class="screen" data-screen="bird" hidden>
+          <section class="card" data-flock-card hidden aria-labelledby="flock-heading">
+            <h2 id="flock-heading">Your flock</h2>
+            <p class="help" data-flock-help></p>
+            <ul class="book-grid" data-flock></ul>
+            <button type="button" class="primary" data-new-egg hidden>Start a new egg</button>
+          </section>
+
+          <section class="card" data-happiness-card hidden aria-labelledby="happiness-heading">
+            <h2 id="happiness-heading" class="split">
+              <span>Happiness</span>
+              <span data-happiness-total></span>
+            </h2>
+            <div
+              class="meter"
+              data-meter
+              role="meter"
+              aria-label="Happiness"
+              aria-valuemin="0"
+              aria-valuemax="100"
+            ></div>
+            <p class="mood-line" data-mood-line></p>
+            <ul class="happiness-parts" data-happiness-parts></ul>
+            <p class="help">Worked out fresh each day.</p>
+          </section>
+
+          <section class="card" data-growth-card hidden aria-labelledby="growth-heading">
+            <h2 id="growth-heading" class="split">
+              <span>Growing up</span>
+              <span data-walk-days></span>
+            </h2>
+            <p class="help">A walk day is any day with <span data-walk-day-steps></span> steps or more. Walk days never go away.</p>
+            <p class="patch-label" data-patch-label></p>
+            <p class="help" data-patch-help></p>
+            <div class="patch-preview" data-patch-preview aria-hidden="true"></div>
+            <ol class="patches" data-patches></ol>
+            <p class="help patch-note" data-patch-note role="status"></p>
+            <ul class="unlocks" data-unlocks></ul>
+          </section>
+
+          <section class="card" aria-labelledby="pantry-heading">
+            <h2 id="pantry-heading" data-pantry-heading>Treats saved for your chick</h2>
+            <ul class="pantry" data-pantry></ul>
+          </section>
+        </div>
+
+        <div class="screen" data-screen="shop" hidden>
+          <p class="card locked" data-locked>The shop opens once your egg hatches.</p>
+          <section class="card" data-shop-card hidden aria-labelledby="shop-heading">
+            <h2 id="shop-heading">Shop</h2>
+            <p class="help">Coins come from walking: 1 for every 100 steps, up to 120 a day.</p>
+            <ul class="shop" data-shop></ul>
+            <p class="message toast" data-shop-message role="status"></p>
+          </section>
+        </div>
+
+        <div class="screen" data-screen="book" hidden>
+          <p class="card locked" data-locked>Your collection book opens once your egg hatches.</p>
+          <section class="card" data-book-card hidden aria-labelledby="book-heading">
+            <h2 id="book-heading">Collection book</h2>
+            <div class="book-tabs" role="tablist" aria-label="Pages" data-book-tabs></div>
+            <div class="book-page" role="tabpanel" data-book-page></div>
+            <p class="message toast" data-book-message role="status"></p>
+          </section>
+        </div>
+      </main>
+
+      <nav class="tabbar" aria-label="Screens" data-tabs>
+        <button type="button" data-go="home"><span data-icon="ui-home"></span><span data-label>Home</span></button>
+        <button type="button" data-go="steps"><span data-icon="ui-steps"></span><span data-label>Steps</span></button>
+        <button type="button" data-go="bird"><span data-icon="ui-bird"></span><span data-label>Flock</span></button>
+        <button type="button" data-go="shop"><span data-icon="ui-shop"></span><span data-label>Shop</span></button>
+        <button type="button" data-go="book"><span data-icon="ui-book"></span><span data-label>Book</span></button>
+      </nav>
+
+      <dialog class="debug" data-debug aria-labelledby="debug-heading"></dialog>
+    </div>
+
+  </body>
+</html>
