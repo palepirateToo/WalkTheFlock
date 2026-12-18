@@ -11,8 +11,8 @@
     <meta name="mobile-web-app-capable" content="yes" />
     <meta name="apple-mobile-web-app-title" content="Walk the Flock" />
     <title>Walk the Flock</title>
-    <script type="module" crossorigin src="./assets/index-CI3SGWcE.js"></script>
-    <link rel="stylesheet" crossorigin href="./assets/index-h7xiF_ye.css">
+    <script type="module" crossorigin src="./assets/index-wKzwHJ_z.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-Cm_2Fpjk.css">
   </head>
   <body>
     <div class="app">
@@ -47,6 +47,7 @@
                 <button type="button" class="quiet" data-name-cancel>Cancel</button>
               </div>
             </form>
+            <p class="friend-line" data-friend-line hidden></p>
             <p class="stage-name" data-stage-name></p>
             <div class="progress" data-egg-progress>
               <div class="bar" aria-hidden="true"><span data-progress-fill></span></div>
@@ -151,6 +152,21 @@
             <p class="help" data-flock-help></p>
             <ul class="book-grid" data-flock></ul>
             <button type="button" class="primary" data-new-egg hidden>Start a new egg</button>
+          </section>
+
+          <section class="card" data-friend-card hidden aria-labelledby="friend-heading">
+            <h2 id="friend-heading" class="split">
+              <span>Friendship</span>
+              <span data-friend-hearts></span>
+            </h2>
+            <p class="help" data-friend-age></p>
+            <p data-friend-character></p>
+            <div class="bar" aria-hidden="true"><span data-friend-fill></span></div>
+            <p class="help" data-friend-next></p>
+            <ul class="unlocks friend-today" data-friend-today></ul>
+            <h3>What hearts bring</h3>
+            <ul class="unlocks" data-friend-unlocks></ul>
+            <p class="help">Do one of the three at least every couple of days, or a heart fades each day. This goes for your whole flock. The first heart is always yours.</p>
           </section>
 
           <section class="card" data-happiness-card hidden aria-labelledby="happiness-heading">
