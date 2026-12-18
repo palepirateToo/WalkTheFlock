@@ -11,8 +11,8 @@
     <meta name="mobile-web-app-capable" content="yes" />
     <meta name="apple-mobile-web-app-title" content="Walk the Flock" />
     <title>Walk the Flock</title>
-    <script type="module" crossorigin src="./assets/index-BW-EsEpW.js"></script>
-    <link rel="stylesheet" crossorigin href="./assets/index-Cpmgz3Pk.css">
+    <script type="module" crossorigin src="./assets/index-CDht2Tzp.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-B_aqTANL.css">
   </head>
   <body>
     <div class="app">
@@ -193,7 +193,13 @@
         </div>
 
         <div class="screen" data-screen="shop" hidden>
-          <p class="card locked" data-locked>The shop opens once your egg hatches.</p>
+          <p class="card locked" data-locked="shop">The shop opens once your egg hatches.</p>
+          <section class="card" data-helper-card hidden aria-labelledby="helper-heading">
+            <h2 id="helper-heading">Eggs and chicks</h2>
+            <ul class="shop" data-helpers></ul>
+            <p class="message toast" data-helper-message role="status"></p>
+          </section>
+
           <section class="card" data-shop-card hidden aria-labelledby="shop-heading">
             <h2 id="shop-heading">Shop</h2>
             <p class="help">Coins come from walking: 1 for every 100 steps, up to 120 a day.</p>
@@ -203,7 +209,7 @@
         </div>
 
         <div class="screen" data-screen="book" hidden>
-          <p class="card locked" data-locked>Your collection book opens once your egg hatches.</p>
+          <p class="card locked" data-locked="book">Your collection book opens once your egg hatches.</p>
           <section class="card" data-book-card hidden aria-labelledby="book-heading">
             <h2 id="book-heading">Collection book</h2>
             <div class="book-tabs" role="tablist" aria-label="Pages" data-book-tabs></div>
@@ -220,6 +226,8 @@
         <button type="button" data-go="shop"><span data-icon="ui-shop"></span><span data-label>Shop</span></button>
         <button type="button" data-go="book"><span data-icon="ui-book"></span><span data-label>Book</span></button>
       </nav>
+
+      <dialog class="bird-info" data-bird-info aria-labelledby="bird-info-heading"></dialog>
 
       <dialog class="debug" data-debug aria-labelledby="debug-heading"></dialog>
     </div>
