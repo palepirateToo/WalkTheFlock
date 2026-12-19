@@ -11,8 +11,8 @@
     <meta name="mobile-web-app-capable" content="yes" />
     <meta name="apple-mobile-web-app-title" content="Walk the Flock" />
     <title>Walk the Flock</title>
-    <script type="module" crossorigin src="./assets/index-aTJm3YGG.js"></script>
-    <link rel="stylesheet" crossorigin href="./assets/index-DRHfdt5w.css">
+    <script type="module" crossorigin src="./assets/index-DCGj8WLU.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-BeEV98DF.css">
   </head>
   <body>
     <div class="app">
@@ -31,8 +31,9 @@
             <div class="bubble-space">
               <p class="speech" data-speech role="status" aria-live="polite"></p>
             </div>
-            <div class="wall-picture left" data-wall aria-hidden="true"></div>
-            <div class="wall-picture right" data-wall aria-hidden="true"></div>
+            <div class="wall" data-wall></div>
+            <div class="presents" data-presents></div>
+            <div class="plants" data-plants></div>
             <button type="button" class="egg-button" data-egg aria-label="Tap the egg to hear a chirp">
               <canvas data-egg-canvas width="256" height="256" role="img" aria-label="Your egg"></canvas>
             </button>
@@ -224,6 +225,11 @@
             <p class="message toast" data-helper-message role="status"></p>
           </section>
 
+          <section class="card" data-plants-card hidden aria-labelledby="plants-heading">
+            <h2 id="plants-heading">Your plants</h2>
+            <ul class="shop" data-my-plants></ul>
+          </section>
+
           <p class="card locked" data-locked="shop">Hats, toys and things for the cage arrive once your egg hatches.</p>
 
           <section class="card" data-shop-card hidden aria-labelledby="shop-heading">
@@ -263,7 +269,13 @@
 
       <dialog class="bird-info" data-care-card aria-labelledby="care-heading"></dialog>
 
+      <dialog class="bird-info" data-christmas-card aria-labelledby="christmas-heading"></dialog>
+
       <dialog class="bird-info" data-vinny aria-labelledby="vinny-heading"></dialog>
+
+      <dialog class="present-dialog" data-present-box aria-labelledby="present-heading"></dialog>
+
+      <dialog class="present-dialog plant-dialog" data-plant-box aria-labelledby="plant-heading"></dialog>
 
       <dialog class="debug" data-debug aria-labelledby="debug-heading"></dialog>
     </div>
