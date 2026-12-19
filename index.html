@@ -11,8 +11,8 @@
     <meta name="mobile-web-app-capable" content="yes" />
     <meta name="apple-mobile-web-app-title" content="Walk the Flock" />
     <title>Walk the Flock</title>
-    <script type="module" crossorigin src="./assets/index-CEIX1ZcP.js"></script>
-    <link rel="stylesheet" crossorigin href="./assets/index-HW2zcXZt.css">
+    <script type="module" crossorigin src="./assets/index-X0LqyqB3.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-McsC2_y3.css">
   </head>
   <body>
     <div class="app">
@@ -101,9 +101,10 @@
             </h2>
             <div id="steps-body" data-steps-body>
               <div class="day-switch" role="group" aria-label="Which day">
-                <button type="button" data-day="today" aria-pressed="true">Today</button>
-                <button type="button" data-day="yesterday" aria-pressed="false">Yesterday</button>
+                <button type="button" data-day="today" aria-pressed="true"><span>Today</span><strong data-day-steps hidden></strong></button>
+                <button type="button" data-day="yesterday" aria-pressed="false"><span>Yesterday</span><strong data-day-steps hidden></strong></button>
               </div>
+              <div class="health-linked" data-health-linked hidden></div>
               <form class="steps-form" data-steps-form novalidate>
                 <label for="steps-input" data-steps-label>Steps so far today</label>
                 <div class="row">
