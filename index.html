@@ -11,8 +11,8 @@
     <meta name="mobile-web-app-capable" content="yes" />
     <meta name="apple-mobile-web-app-title" content="Walk the Flock" />
     <title>Walk the Flock</title>
-    <script type="module" crossorigin src="./assets/index-BmWS2PsI.js"></script>
-    <link rel="stylesheet" crossorigin href="./assets/index-D0OQyPiU.css">
+    <script type="module" crossorigin src="./assets/index-DYqayvUD.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-VYXF3wWc.css">
   </head>
   <body>
     <div class="app">
@@ -162,32 +162,13 @@
         </div>
 
         <div class="screen" data-screen="bird" hidden>
-          <section class="card" data-flock-card hidden aria-labelledby="flock-heading">
-            <h2 id="flock-heading">Your flock</h2>
-            <p class="help" data-flock-help></p>
-            <ul class="book-grid" data-flock></ul>
-            <button type="button" class="primary" data-new-egg hidden>Start a new egg</button>
-          </section>
-
-          <section class="card" data-friend-card hidden aria-labelledby="friend-heading">
-            <h2 id="friend-heading" class="split">
-              <span>Friendship</span>
-              <span data-friend-hearts></span>
-            </h2>
-            <p class="help" data-friend-age></p>
-            <p data-friend-character></p>
-            <div class="bar" aria-hidden="true"><span data-friend-fill></span></div>
-            <p class="help" data-friend-next></p>
-            <ul class="unlocks friend-today" data-friend-today></ul>
-            <h3>What hearts bring</h3>
-            <ul class="unlocks" data-friend-unlocks></ul>
-            <p class="help">Do one of the three at least every couple of days, or a heart fades each day. This goes for your whole flock. The first heart is always yours.</p>
-          </section>
-
           <section class="card" data-happiness-card hidden aria-labelledby="happiness-heading">
-            <h2 id="happiness-heading" class="split">
-              <span>Happiness</span>
-              <span data-happiness-total></span>
+            <h2 id="happiness-heading" class="fold-heading">
+              <button type="button" data-fold="happiness" aria-expanded="true" aria-controls="happiness-body">
+                <span>Happiness</span>
+                <span class="fold-summary" data-happiness-total></span>
+                <span class="fold-arrow" aria-hidden="true"></span>
+              </button>
             </h2>
             <div
               class="meter"
@@ -197,27 +178,70 @@
               aria-valuemin="0"
               aria-valuemax="100"
             ></div>
-            <p class="mood-line" data-mood-line></p>
-            <ul class="happiness-parts" data-happiness-parts></ul>
-            <p class="help">Worked out fresh each day.</p>
+            <div id="happiness-body" class="fold-body">
+              <p class="mood-line" data-mood-line></p>
+              <ul class="happiness-parts" data-happiness-parts></ul>
+              <p class="help">Worked out fresh each day.</p>
+            </div>
+          </section>
+
+          <section class="card" data-flock-card hidden aria-labelledby="flock-heading">
+            <h2 id="flock-heading" class="fold-heading">
+              <button type="button" data-fold="flock" aria-expanded="true" aria-controls="flock-body">
+                <span>Your flock</span>
+                <span class="fold-arrow" aria-hidden="true"></span>
+              </button>
+            </h2>
+            <div id="flock-body" class="fold-body">
+              <p class="help" data-flock-help></p>
+              <ul class="book-grid" data-flock></ul>
+              <button type="button" class="primary" data-new-egg hidden>Start a new egg</button>
+            </div>
+          </section>
+
+          <section class="card" data-friend-card hidden aria-labelledby="friend-heading">
+            <h2 id="friend-heading" class="fold-heading">
+              <button type="button" data-fold="friendship" aria-expanded="true" aria-controls="friendship-body">
+                <span>Friendship</span>
+                <span class="fold-summary" data-friend-hearts></span>
+                <span class="fold-arrow" aria-hidden="true"></span>
+              </button>
+            </h2>
+            <div id="friendship-body" class="fold-body">
+              <p class="help" data-friend-age></p>
+              <p data-friend-character></p>
+              <div class="bar" aria-hidden="true"><span data-friend-fill></span></div>
+              <p class="help" data-friend-next></p>
+              <ul class="unlocks friend-today" data-friend-today></ul>
+              <details class="link-fold">
+                <summary>See what hearts bring</summary>
+                <ul class="unlocks" data-friend-unlocks></ul>
+                <p class="help">Do one of the three at least every couple of days, or a heart fades each day. This goes for your whole flock. The first heart is always yours.</p>
+              </details>
+            </div>
           </section>
 
           <section class="card" data-growth-card hidden aria-labelledby="growth-heading">
-            <h2 id="growth-heading" class="split">
-              <span>Growing up</span>
-              <span data-walk-days></span>
+            <h2 id="growth-heading" class="fold-heading">
+              <button type="button" data-fold="growth" aria-expanded="true" aria-controls="growth-body">
+                <span>Growing up</span>
+                <span class="fold-summary" data-walk-days></span>
+                <span class="fold-arrow" aria-hidden="true"></span>
+              </button>
             </h2>
-            <p class="help">A walk day is any day with <span data-walk-day-steps></span> steps or more. Walk days never go away.</p>
-            <p class="patch-label" data-patch-label></p>
-            <p class="help" data-patch-help></p>
-            <div class="patch-preview" data-patch-preview aria-hidden="true"></div>
-            <ol class="patches" data-patches></ol>
-            <p class="help patch-note" data-patch-note role="status"></p>
-            <ul class="unlocks" data-unlocks></ul>
+            <div id="growth-body" class="fold-body">
+              <p class="help">A walk day is any day with <span data-walk-day-steps></span> steps or more. Walk days never go away.</p>
+              <p class="patch-label" data-patch-label></p>
+              <p class="help" data-patch-help></p>
+              <div class="patch-preview" data-patch-preview aria-hidden="true"></div>
+              <ol class="patches" data-patches></ol>
+              <p class="help patch-note" data-patch-note role="status"></p>
+              <ul class="unlocks" data-unlocks></ul>
+            </div>
           </section>
 
-          <section class="card" aria-labelledby="pantry-heading">
-            <h2 id="pantry-heading" data-pantry-heading>Treats saved for your chick</h2>
+          <section class="card" data-pantry-card aria-labelledby="pantry-heading">
+            <h2 id="pantry-heading">Treats saved for your chick</h2>
             <ul class="pantry" data-pantry></ul>
           </section>
         </div>
