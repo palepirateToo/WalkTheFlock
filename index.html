@@ -11,8 +11,8 @@
     <meta name="mobile-web-app-capable" content="yes" />
     <meta name="apple-mobile-web-app-title" content="Walk the Flock" />
     <title>Walk the Flock</title>
-    <script type="module" crossorigin src="./assets/index-C7VD79BI.js"></script>
-    <link rel="stylesheet" crossorigin href="./assets/index-7T6q6PWz.css">
+    <script type="module" crossorigin src="./assets/index-WBUpbVRE.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-Fer8j8uu.css">
   </head>
   <body>
     <div class="app">
@@ -194,6 +194,27 @@
         </div>
 
         <div class="screen" data-screen="bird" hidden>
+          <section class="card" data-egg-card hidden aria-labelledby="egg-heading">
+            <h2 id="egg-heading" class="fold-heading">
+              <button type="button" data-fold="egg" aria-expanded="true" aria-controls="egg-body">
+                <span>Your egg</span>
+                <span class="fold-summary" data-egg-summary></span>
+                <span class="fold-arrow" aria-hidden="true"></span>
+              </button>
+            </h2>
+            <div id="egg-body" class="fold-body">
+              <div class="egg-now">
+                <div data-egg-picture aria-hidden="true"></div>
+                <div>
+                  <p class="egg-stage" data-egg-stage></p>
+                  <p class="help" data-egg-help></p>
+                </div>
+              </div>
+              <div class="bar" aria-hidden="true"><span data-egg-fill></span></div>
+              <ul class="unlocks" data-egg-stages></ul>
+            </div>
+          </section>
+
           <section class="card" data-happiness-card hidden aria-labelledby="happiness-heading">
             <h2 id="happiness-heading" class="fold-heading">
               <button type="button" data-fold="happiness" aria-expanded="true" aria-controls="happiness-body">
@@ -272,10 +293,31 @@
             </div>
           </section>
 
-          <section class="card" data-pantry-card aria-labelledby="pantry-heading">
-            <h2 id="pantry-heading">Treats saved for your chick</h2>
-            <ul class="pantry" data-pantry></ul>
+          <section class="card" data-after-card hidden aria-labelledby="after-heading">
+            <h2 id="after-heading" class="fold-heading">
+              <button type="button" data-fold="after" aria-expanded="true" aria-controls="after-body">
+                <span>What happens next</span>
+                <span class="fold-arrow" aria-hidden="true"></span>
+              </button>
+            </h2>
+            <div id="after-body" class="fold-body">
+              <ol class="next-steps" data-after></ol>
+            </div>
           </section>
+
+          <section class="card" data-pantry-card hidden aria-labelledby="pantry-heading">
+            <h2 id="pantry-heading" class="fold-heading">
+              <button type="button" data-fold="treats" aria-expanded="true" aria-controls="treats-body">
+                <span>Treats saved for your chick</span>
+                <span class="fold-arrow" aria-hidden="true"></span>
+              </button>
+            </h2>
+            <div id="treats-body" class="fold-body">
+              <ul class="pantry" data-pantry></ul>
+            </div>
+          </section>
+
+          <button type="button" class="link how-to-link" data-how-to>How to play</button>
         </div>
 
         <div class="screen" data-screen="shop" hidden>
@@ -308,6 +350,8 @@
             <div class="book-page" role="tabpanel" data-book-page></div>
             <p class="message toast" data-book-message role="status"></p>
           </section>
+
+          <button type="button" class="link how-to-link" data-how-to>How to play</button>
         </div>
       </main>
 
@@ -322,6 +366,8 @@
       <dialog class="bird-info" data-bird-info aria-labelledby="bird-info-heading"></dialog>
 
       <dialog class="bird-info" data-welcome aria-labelledby="welcome-heading"></dialog>
+
+      <dialog class="bird-info" data-how-to-dialog aria-labelledby="how-to-heading"></dialog>
 
       <dialog class="bird-info" data-helper-dialog aria-labelledby="helper-info-heading"></dialog>
 
