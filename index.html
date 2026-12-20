@@ -11,8 +11,8 @@
     <meta name="mobile-web-app-capable" content="yes" />
     <meta name="apple-mobile-web-app-title" content="Walk the Flock" />
     <title>Walk the Flock</title>
-    <script type="module" crossorigin src="./assets/index-DYqayvUD.js"></script>
-    <link rel="stylesheet" crossorigin href="./assets/index-VYXF3wWc.css">
+    <script type="module" crossorigin src="./assets/index-C7VD79BI.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-7T6q6PWz.css">
   </head>
   <body>
     <div class="app">
@@ -73,7 +73,8 @@
         </div>
 
         <div class="screen" data-screen="steps" hidden>
-          <section class="streak" aria-label="Your walking days">
+          <section class="streak" aria-label="Your walking days" id="streak-body">
+            <button type="button" class="streak-fold" data-fold="streak" aria-expanded="true" aria-controls="streak-body" aria-label="Walking days"><span class="fold-arrow" aria-hidden="true"></span></button>
             <div>
               <p class="streak-number"><strong data-streak-total></strong> <span data-streak-label></span></p>
               <ul class="streak-badges" data-streak-badges></ul>
@@ -125,39 +126,70 @@
             </div>
           </section>
 
-          <section class="card" data-health-card hidden aria-labelledby="health-card-heading"></section>
+          <section class="card" data-health-card hidden aria-labelledby="health-card-heading">
+            <h2 id="health-card-heading" class="fold-heading">
+              <button type="button" data-fold="health" aria-expanded="true" aria-controls="health-body">
+                <span>Automatic steps</span>
+                <span class="fold-arrow" aria-hidden="true"></span>
+              </button>
+            </h2>
+            <div id="health-body" class="fold-body" data-health-offer></div>
+          </section>
 
-          <section class="card challenges" data-challenge-card hidden aria-labelledby="challenge-heading"></section>
+          <section class="card challenges" data-challenge-card hidden aria-labelledby="challenge-heading">
+            <h2 id="challenge-heading" class="fold-heading">
+              <button type="button" data-fold="challenges" aria-expanded="true" aria-controls="challenges-body">
+                <span>Step challenges</span>
+                <span class="fold-summary" data-challenge-summary></span>
+                <span class="fold-arrow" aria-hidden="true"></span>
+              </button>
+            </h2>
+            <div id="challenges-body" class="fold-body" data-challenge-body></div>
+          </section>
 
           <section class="card" aria-labelledby="level-heading">
-            <h2 id="level-heading" data-level-heading>Today’s level</h2>
-            <div class="trail-window" data-trail-window role="group" aria-labelledby="level-heading" tabindex="0">
-              <div class="trail">
-                <div class="trail-land">
-                  <div data-trail-land aria-hidden="true"></div>
-                  <span class="trail-flag" data-icon="ui-flag"></span>
-                  <div class="trail-shoe" data-trail-shoe>
-                    <span class="trail-steps" data-trail-steps></span>
-                    <span data-icon="ui-steps"></span>
+            <h2 id="level-heading" class="fold-heading">
+              <button type="button" data-fold="level" aria-expanded="true" aria-controls="level-body">
+                <span data-level-heading>Today’s level</span>
+                <span class="fold-arrow" aria-hidden="true"></span>
+              </button>
+            </h2>
+            <div id="level-body" class="fold-body">
+              <div class="trail-window" data-trail-window role="group" aria-labelledby="level-heading" tabindex="0">
+                <div class="trail">
+                  <div class="trail-land">
+                    <div data-trail-land aria-hidden="true"></div>
+                    <span class="trail-flag" data-icon="ui-flag"></span>
+                    <div class="trail-shoe" data-trail-shoe>
+                      <span class="trail-steps" data-trail-steps></span>
+                      <span data-icon="ui-steps"></span>
+                    </div>
                   </div>
+                  <ol class="levels" data-levels></ol>
                 </div>
-                <ol class="levels" data-levels></ol>
               </div>
             </div>
           </section>
 
           <section class="card" aria-labelledby="calendar-heading">
-            <h2 id="calendar-heading">Walking calendar</h2>
-            <div class="month-switch">
-              <button type="button" class="quiet" data-month-earlier aria-label="Earlier month">‹</button>
-              <p data-month-name aria-live="polite"></p>
-              <button type="button" class="quiet" data-month-later aria-label="Later month">›</button>
+            <h2 id="calendar-heading" class="fold-heading">
+              <button type="button" data-fold="calendar" aria-expanded="true" aria-controls="calendar-body">
+                <span>Walking calendar</span>
+                <span class="fold-arrow" aria-hidden="true"></span>
+              </button>
+            </h2>
+            <div id="calendar-body" class="fold-body">
+              <div class="month-switch">
+                <button type="button" class="quiet" data-month-earlier aria-label="Earlier month">‹</button>
+                <p data-month-name aria-live="polite"></p>
+                <button type="button" class="quiet" data-month-later aria-label="Later month">›</button>
+              </div>
+              <div class="weekdays" aria-hidden="true">
+                <span>Mo</span><span>Tu</span><span>We</span><span>Th</span><span>Fr</span><span>Sa</span><span>Su</span>
+              </div>
+              <ol class="calendar" data-calendar></ol>
+              <p class="calendar-key" aria-hidden="true"><span class="key-walk"></span> Walking day <span class="key-rest"></span> Rest day</p>
             </div>
-            <div class="weekdays" aria-hidden="true">
-              <span>Mo</span><span>Tu</span><span>We</span><span>Th</span><span>Fr</span><span>Sa</span><span>Su</span>
-            </div>
-            <ol class="calendar" data-calendar></ol>
-            <p class="calendar-key" aria-hidden="true"><span class="key-walk"></span> Walking day <span class="key-rest"></span> Rest day</p>
           </section>
         </div>
 
