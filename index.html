@@ -11,8 +11,8 @@
     <meta name="mobile-web-app-capable" content="yes" />
     <meta name="apple-mobile-web-app-title" content="Walk the Flock" />
     <title>Walk the Flock</title>
-    <script type="module" crossorigin src="./assets/index-BM5iN98C.js"></script>
-    <link rel="stylesheet" crossorigin href="./assets/index-B40dnDUX.css">
+    <script type="module" crossorigin src="./assets/index-PScUsJTe.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-czEddZLb.css">
   </head>
   <body>
     <div class="app">
@@ -69,7 +69,11 @@
             <p class="wish" data-wish hidden></p>
             <p class="teaser" data-teaser hidden></p>
             <div class="care" data-care hidden>
-              <div class="shelf food-shelf" data-food-shelf role="group" aria-label="Food. Tap to feed, or carry to your bird."></div>
+              <div class="food-scroll">
+                <div class="shelf food-shelf" data-food-shelf role="group" aria-label="Food. Tap to feed, or carry to your bird."></div>
+                <button type="button" class="shelf-more left" data-shelf-more="-1" aria-label="More food, to the left" hidden>‹</button>
+                <button type="button" class="shelf-more right" data-shelf-more="1" aria-label="More food, to the right" hidden>›</button>
+              </div>
               <div class="shelf" role="group" aria-label="Things. Tap to use, or carry to your bird.">
                 <button type="button" data-action="play"><span data-icon="ui-play"></span><span class="tile-label" data-label>Ball</span></button>
                 <button type="button" data-action="music" aria-pressed="false"><span data-icon="ui-music"></span><span class="tile-label" data-label>Headphones</span></button>
