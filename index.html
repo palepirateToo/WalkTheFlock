@@ -11,7 +11,7 @@
     <meta name="mobile-web-app-capable" content="yes" />
     <meta name="apple-mobile-web-app-title" content="Walk the Flock" />
     <title>Walk the Flock</title>
-    <script type="module" crossorigin src="./assets/index-BRu0zozv.js"></script>
+    <script type="module" crossorigin src="./assets/index-DtUkdk4-.js"></script>
     <link rel="stylesheet" crossorigin href="./assets/index-oFE6cVky.css">
   </head>
   <body>
@@ -349,8 +349,15 @@
           </section>
 
           <section class="card" data-plants-card hidden aria-labelledby="plants-heading">
-            <h2 id="plants-heading">Your plants</h2>
-            <ul class="shop" data-my-plants></ul>
+            <h2 id="plants-heading" class="fold-heading">
+              <button type="button" data-fold="plants" aria-expanded="true" aria-controls="plants-body">
+                <span>Your plants</span>
+                <span class="fold-arrow" aria-hidden="true"></span>
+              </button>
+            </h2>
+            <div id="plants-body" class="fold-body">
+              <ul class="shop" data-my-plants></ul>
+            </div>
           </section>
 
           <section class="card" data-shop-card aria-labelledby="shop-heading">
