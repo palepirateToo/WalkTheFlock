@@ -2,8 +2,8 @@
  * Keeps a copy of the whole game on the phone, so it opens without internet.
  * The build fills in VERSION and FILES (see vite.config.ts). Saves are not stored here, so an update never touches them.
  */
-const VERSION = "mxyvxe0a";
-const FILES = ["./","assets/index-BRER9_wk.js","assets/index-BjloE-4n.css","manifest.webmanifest","icon.svg","icon-192.png","icon-512.png","icon-maskable-512.png","apple-touch-icon.png"];
+const VERSION = "mxyypqte";
+const FILES = ["./","assets/index-DyLyx4Yy.js","assets/index-BIwoRyiS.css","manifest.webmanifest","icon.svg","icon-192.png","icon-512.png","icon-maskable-512.png","apple-touch-icon.png"];
 const PREFIX = 'walk-the-flock-';
 const CACHE = PREFIX + VERSION;
 
@@ -15,8 +15,15 @@ self.addEventListener('install', (event) => {
 
 self.addEventListener('activate', (event) => {
   const tidy = caches.keys().then((names) => Promise.all(names.filter((n) => n.startsWith(PREFIX) && n !== CACHE).map((n) => caches.delete(n))));
-  event.waitUntil(tidy.then(() => self.clients.claim()));
+  event.waitUntil(tidy.then(() => self.clients.claim()).then(refreshHidden));
 });
+
+/** Copies of the old game left open out of sight get the new one now, so none goes on saving in the old way. One being looked at is left alone. */
+async function refreshHidden() {
+  const open = await self.clients.matchAll({ type: 'window' });
+  // Not waited for: their pages come through here, which only starts once this has finished.
+  for (const copy of open) if (copy.visibilityState === 'hidden') copy.navigate(copy.url).catch(() => null);
+}
 
 /** The newest page if the internet answers quickly, or else the copy on the phone. */
 async function page(request) {
