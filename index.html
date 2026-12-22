@@ -11,8 +11,8 @@
     <meta name="mobile-web-app-capable" content="yes" />
     <meta name="apple-mobile-web-app-title" content="Walk the Flock" />
     <title>Walk the Flock</title>
-    <script type="module" crossorigin src="./assets/index-sIqMx9fX.js"></script>
-    <link rel="stylesheet" crossorigin href="./assets/index-3d5BmLvl.css">
+    <script type="module" crossorigin src="./assets/index-DY2zNhgr.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-BL25ZzdT.css">
   </head>
   <body>
     <div class="app">
@@ -348,8 +348,9 @@
 
           <section class="card" data-shop-card aria-labelledby="shop-heading">
             <h2 id="shop-heading">Shop</h2>
-            <p class="help">Coins come from walking: 1 for every 100 steps, up to 120 a day.</p>
+            <p class="help" data-shop-coins></p>
             <p class="help" data-shop-for></p>
+            <p class="next-arrival" data-shop-next hidden></p>
             <div class="book-tabs shop-tabs" role="tablist" aria-label="What to look at" data-shop-tabs></div>
             <ul class="shop" role="tabpanel" data-shop></ul>
             <p class="message toast" data-shop-message role="status"></p>
@@ -382,6 +383,8 @@
       <dialog class="bird-info" data-welcome aria-labelledby="welcome-heading"></dialog>
 
       <dialog class="bird-info" data-settings aria-labelledby="settings-heading"></dialog>
+
+      <dialog class="bird-info" data-jukebox aria-labelledby="jukebox-heading"></dialog>
 
       <dialog class="bird-info" data-postcard aria-labelledby="postcard-heading"></dialog>
 
