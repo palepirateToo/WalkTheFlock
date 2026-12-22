@@ -11,8 +11,8 @@
     <meta name="mobile-web-app-capable" content="yes" />
     <meta name="apple-mobile-web-app-title" content="Walk the Flock" />
     <title>Walk the Flock</title>
-    <script type="module" crossorigin src="./assets/index-Dzbhb9zL.js"></script>
-    <link rel="stylesheet" crossorigin href="./assets/index-BL25ZzdT.css">
+    <script type="module" crossorigin src="./assets/index-BRu0zozv.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-oFE6cVky.css">
   </head>
   <body>
     <div class="app">
@@ -336,8 +336,15 @@
 
         <div class="screen" data-screen="shop" hidden>
           <section class="card" data-helper-card aria-labelledby="helper-heading">
-            <h2 id="helper-heading">Eggs and chicks</h2>
-            <ul class="shop" data-helpers></ul>
+            <h2 id="helper-heading" class="fold-heading">
+              <button type="button" data-fold="helpers" aria-expanded="true" aria-controls="helpers-body">
+                <span>Eggs and chicks</span>
+                <span class="fold-arrow" aria-hidden="true"></span>
+              </button>
+            </h2>
+            <div id="helpers-body" class="fold-body">
+              <ul class="shop" data-helpers></ul>
+            </div>
             <p class="message toast" data-helper-message role="status"></p>
           </section>
 
@@ -347,12 +354,26 @@
           </section>
 
           <section class="card" data-shop-card aria-labelledby="shop-heading">
-            <h2 id="shop-heading">Shop</h2>
-            <p class="help" data-shop-coins></p>
-            <p class="help" data-shop-for></p>
-            <p class="next-arrival" data-shop-next hidden></p>
+            <h2 id="shop-heading" class="fold-heading">
+              <button type="button" data-fold="shop" aria-expanded="true" aria-controls="shop-body">
+                <span>Shop</span>
+                <span class="fold-arrow" aria-hidden="true"></span>
+              </button>
+            </h2>
+            <div id="shop-body" class="fold-body">
+            <div class="next-arrival" data-shop-next hidden>
+              <h3 class="fold-heading">
+                <button type="button" data-fold="comingSoon" aria-expanded="false" aria-controls="comingSoon-body">
+                  <span>Coming soon</span>
+                  <span class="fold-summary" data-shop-next-when></span>
+                  <span class="fold-arrow" aria-hidden="true"></span>
+                </button>
+              </h3>
+              <p id="comingSoon-body" data-shop-next-what hidden></p>
+            </div>
             <div class="book-tabs shop-tabs" role="tablist" aria-label="What to look at" data-shop-tabs></div>
-            <ul class="shop" role="tabpanel" data-shop></ul>
+            <ul class="shop shop-grid" role="tabpanel" data-shop></ul>
+            </div>
             <p class="message toast" data-shop-message role="status"></p>
           </section>
 
@@ -389,6 +410,8 @@
       <dialog class="bird-info" data-postcard aria-labelledby="postcard-heading"></dialog>
 
       <dialog class="bird-info" data-how-to-dialog aria-labelledby="how-to-heading"></dialog>
+
+      <dialog class="bird-info" data-item-dialog aria-labelledby="item-info-heading"></dialog>
 
       <dialog class="bird-info" data-helper-dialog aria-labelledby="helper-info-heading"></dialog>
 
