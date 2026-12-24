@@ -1,0 +1,134 @@
+<!doctype html>
+<!--
+  A small test, apart from the game: does "Continue with Google" come back to the same place on an iPhone Home Screen?
+  It asks Google only for "openid", never swaps Google's code for anything, and throws it away, so it never learns who signed in.
+  It keeps two notes of its own on the phone and never reads the game's save. Delete this folder once the test is done.
+-->
+<html lang="en-GB">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="robots" content="noindex" />
+    <meta name="referrer" content="no-referrer" />
+    <meta name="theme-color" content="#fff8ec" />
+    <meta name="apple-mobile-web-app-title" content="Sign-in test" />
+    <title>Sign-in test – Walk the Flock</title>
+    <link rel="manifest" href="./manifest.webmanifest" />
+    <link rel="apple-touch-icon" href="../apple-touch-icon.png" />
+    <style>
+      * { box-sizing: border-box; }
+      body { font: 18px/1.5 system-ui, sans-serif; max-width: 480px; margin: 0 auto; padding: calc(28px + env(safe-area-inset-top)) 20px calc(40px + env(safe-area-inset-bottom)); background: #fff8ec; color: #3b2a35; }
+      h1 { font-size: 20px; margin: 0 0 24px; }
+      h2 { font-size: 28px; line-height: 1.2; margin: 0 0 10px; }
+      p, ol { margin: 0 0 18px; }
+      ol { padding-left: 24px; }
+      li { margin-bottom: 8px; }
+      button { display: block; width: 100%; min-height: 52px; margin: 0 0 12px; padding: 10px 16px; border: 2px solid #1f6f5d; border-radius: 14px; font: inherit; font-weight: 700; background: #1f6f5d; color: #fff; cursor: pointer; }
+      button.quiet { background: none; color: #1f6f5d; }
+      button:focus-visible { outline: 3px solid #3b2a35; outline-offset: 3px; }
+      .result { padding: 18px; border-radius: 16px; margin-bottom: 20px; background: #ffe2a8; }
+      .result.good { background: #d3ece4; }
+      .result p { margin: 0 0 8px; }
+      .result p:last-child { margin: 0; }
+      .details { font-size: 15px; color: #6b5763; }
+    </style>
+  </head>
+  <body>
+    <h1>Walk the Flock: sign-in test</h1>
+    <main id="page"></main>
+    <script>
+      // Safe to be public. The secret that goes with it must never be put here.
+      const CLIENT_ID = '99432680724-jgnlb8u8akbuh80f6cfjdm4c7ct5kkus.apps.googleusercontent.com';
+      const GOOGLE = 'https://accounts.google.com/o/oauth2/v2/auth';
+
+      const STARTED = 'walk-the-flock-test/started';
+      const RESULT = 'walk-the-flock-test/result';
+      const here = location.origin + location.pathname.replace(/index\.html$/, '');
+      const onHomeScreen = matchMedia('(display-mode: standalone)').matches || navigator.standalone === true;
+      const isApple = /iPhone|iPad|iPod/.test(navigator.userAgent) || (/Mac/.test(navigator.userAgent) && navigator.maxTouchPoints > 1);
+      const browser = isApple ? 'Safari' : 'the browser';
+      const place = (home) => (home ? 'the Home Screen' : browser);
+
+      const read = (key) => { try { return JSON.parse(localStorage.getItem(key)); } catch { return null; } };
+      const write = (key, value) => { try { localStorage.setItem(key, JSON.stringify(value)); return true; } catch { return false; } };
+      const forget = () => { try { localStorage.removeItem(STARTED); localStorage.removeItem(RESULT); } catch { /* Nothing was kept. */ } };
+
+      let tryHere = false;
+      /** What happened just now, or null on an ordinary visit. */
+      let news = null;
+
+      /** Reads what Google sent back, then clears it out of the address. */
+      function comeBack() {
+        const query = new URLSearchParams(location.search);
+        const state = query.get('state');
+        const error = query.get('error');
+        if (!state || (!query.has('code') && !error)) return;
+        history.replaceState(null, '', here);
+        const started = read(STARTED);
+        if (started?.state !== state) news = { kind: 'elsewhere' };
+        else {
+          news = error ? { kind: 'refused', error: error.slice(0, 60) } : { kind: started.home === onHomeScreen ? 'worked' : 'moved' };
+          news = { ...news, from: started.home, to: onHomeScreen, seconds: Math.round((Date.now() - started.at) / 1000) };
+          write(RESULT, news);
+          localStorage.removeItem(STARTED);
+        }
+      }
+
+      function signIn() {
+        const state = [...crypto.getRandomValues(new Uint8Array(18))].map((n) => n.toString(16).padStart(2, '0')).join('');
+        forget();
+        if (!write(STARTED, { state, home: onHomeScreen, at: Date.now() })) { news = { kind: 'storage' }; show(); return; }
+        // The same way of leaving the game as linking Google Health, so the answer holds for the real sign-in.
+        location.assign(`${GOOGLE}?${new URLSearchParams({ client_id: CLIENT_ID, redirect_uri: here, response_type: 'code', scope: 'openid', state, prompt: 'select_account' })}`);
+      }
+
+      const el = (tag, text, className = '') => Object.assign(document.createElement(tag), { textContent: text, className });
+      const button = (text, onclick, className = '') => Object.assign(el('button', text, className), { type: 'button', onclick });
+      const result = (letter, heading, lines, good = false) => {
+        const box = el('section', '', good ? 'result good' : 'result');
+        box.append(el('h2', heading), ...lines.map((line) => el('p', line)), el('p', `Tell Claude: result ${letter}`));
+        box.lastChild.style.fontWeight = '700';
+        return box;
+      };
+
+      function outcome(last, started) {
+        if (news?.kind === 'elsewhere') return result('C', `It came back to ${place(onHomeScreen)} instead`, ['Google finished here, but this isn’t where you started, so the copy you started in doesn’t know about it.', 'Now open the test from your Home Screen again and see what it says.']);
+        if (news?.kind === 'storage') return result('F', 'This phone won’t let the page keep a note', ['Private browsing can do this. Try again in an ordinary tab.']);
+        if (last?.kind === 'worked') return news ? result('A', 'It worked!', [`You came straight back to ${place(last.to)}, signed in.`, 'One more check: close this completely, open it again, and see if it remembers.'], true) : result('A+', 'It worked, and it remembers', [`You signed in from ${place(last.from)} and it’s still here.`], true);
+        if (last?.kind === 'moved') return result('B', 'It worked, but in a different place', [`You started on ${place(last.from)} and came back in ${place(last.to)}. It still knew it was you.`]);
+        if (last?.kind === 'refused') return result('D', 'Google sent you back without signing in', [`Google’s reason: ${last.error}.`, 'If you tapped Cancel, that’s all it is. Try again.']);
+        if (started) return result('E', 'The sign-in never came back here', ['If you finished signing in, that’s our answer.', 'If you stopped partway or saw an error from Google, try again.']);
+        return null;
+      }
+
+      function show() {
+        const last = read(RESULT);
+        const started = read(STARTED);
+        const page = document.getElementById('page');
+        page.replaceChildren();
+        const box = outcome(last, started);
+        const go = (text, className) => button(text, signIn, className);
+        if (!CLIENT_ID) page.append(el('h2', 'Not ready yet'), el('p', 'This page still needs its Google client ID.'));
+        else if (box) {
+          page.append(box);
+          if (news?.kind !== 'elsewhere') page.append(go('Try again', 'quiet'));
+          page.append(button('Clear this test', () => { forget(); news = null; show(); }, 'quiet'));
+        } else if (isApple && !onHomeScreen && !tryHere) {
+          const steps = el('ol', '');
+          steps.append(...['Tap the Share button in Safari. It may be behind the three dots.', 'Choose “Add to Home Screen”, then “Add”.', 'Open “Sign-in test” from your Home Screen.'].map((line) => el('li', line)));
+          page.append(el('h2', 'Put this on your Home Screen first'), steps, button('Try it in Safari instead', () => { tryHere = true; show(); }, 'quiet'));
+        } else page.append(el('h2', 'Ready to test'), el('p', 'Sign in with any Google account. This page isn’t told who you are, and your bird isn’t touched.'), go('Continue with Google'));
+        const system = /OS (\d+[_\d]*) like Mac/.exec(navigator.userAgent)?.[1].replaceAll('_', '.');
+        page.append(el('p', [`Opened from ${place(onHomeScreen)}`, system && `iOS ${system}`, box && last && `${last.seconds} seconds to sign in`].filter(Boolean).join(' · '), 'details'));
+      }
+
+      comeBack();
+      show();
+      // On an iPhone, Google's page can open on top of this one. Closing it comes back here without a reload.
+      const again = () => { if (document.visibilityState === 'visible' && !news) show(); };
+      document.addEventListener('visibilitychange', again);
+      addEventListener('pageshow', (event) => { if (event.persisted) again(); });
+      if ('serviceWorker' in navigator) navigator.serviceWorker.register('./sw.js').catch(() => undefined);
+    </script>
+  </body>
+</html>
