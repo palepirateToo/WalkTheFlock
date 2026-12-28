@@ -2,8 +2,8 @@
  * Keeps a copy of the whole game on the phone, so it opens without internet.
  * The build fills in VERSION and FILES (see vite.config.ts). Saves are not stored here, so an update never touches them.
  */
-const VERSION = "my7r3dib";
-const FILES = ["./","assets/index-DbzWbTeG.js","assets/main-Dz5vHkgp.js","assets/index-DVWFa8n8.css","manifest.webmanifest","icon.svg","icon-192.png","icon-512.png","icon-maskable-512.png","apple-touch-icon.png"];
+const VERSION = "my7tmdv4";
+const FILES = ["./","assets/index-Bjr219YT.js","assets/main-CS6zRMrC.js","assets/index-D8dI67NA.css","manifest.webmanifest","icon.svg","icon-192.png","icon-512.png","icon-maskable-512.png","apple-touch-icon.png"];
 const PREFIX = 'walk-the-flock-';
 const CACHE = PREFIX + VERSION;
 
