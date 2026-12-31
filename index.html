@@ -11,8 +11,8 @@
     <meta name="mobile-web-app-capable" content="yes" />
     <meta name="apple-mobile-web-app-title" content="Walk the Flock" />
     <title>Walk the Flock</title>
-    <script type="module" crossorigin src="./assets/index-CYWqjInE.js"></script>
-    <link rel="stylesheet" crossorigin href="./assets/index-p6_8GwUO.css">
+    <script type="module" crossorigin src="./assets/index-B4iKaI0M.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-VMD2LZq3.css">
   </head>
   <body>
     <div class="app">
@@ -87,7 +87,7 @@
         <div class="screen" data-screen="steps" hidden>
           <section class="streak" aria-label="Your walking days" id="streak-body">
             <button type="button" class="streak-fold" data-fold="streak" aria-expanded="true" aria-controls="streak-body" aria-label="Walking days"><span class="fold-arrow" aria-hidden="true"></span></button>
-            <div>
+            <div class="streak-words">
               <p class="streak-number"><strong data-streak-total></strong> <span data-streak-label></span></p>
               <ul class="streak-badges" data-streak-badges></ul>
             </div>
@@ -97,10 +97,11 @@
               <p data-month-share-name></p>
               <div class="share-bar" aria-hidden="true"><span data-month-share-bar></span></div>
               <ul>
-                <li><span class="key-walk" aria-hidden="true"></span><strong data-month-share-walk></strong> walking days</li>
+                <li><span class="key-walk" aria-hidden="true"></span><strong data-month-share-walk></strong> <b data-month-share-walk-label></b></li>
                 <li><span class="key-rest" aria-hidden="true"></span><strong data-month-share-rest></strong> rest days</li>
               </ul>
             </div>
+            <div class="month-goal" role="img" data-month-goal hidden></div>
           </section>
 
           <section class="card" aria-labelledby="steps-heading">
@@ -429,6 +430,8 @@
       <dialog class="bird-info" data-care-card aria-labelledby="care-heading"></dialog>
 
       <dialog class="bird-info" data-christmas-card aria-labelledby="christmas-heading"></dialog>
+
+      <dialog class="bird-info" data-forecast aria-labelledby="forecast-heading"></dialog>
 
       <dialog class="bird-info" data-health-dialog aria-labelledby="health-heading"></dialog>
 
